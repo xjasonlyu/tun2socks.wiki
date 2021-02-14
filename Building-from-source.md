@@ -12,7 +12,7 @@ Build and install the `tun2socks` binary:
 
 ```shell
 make tun2socks
-sudo cp ./bin/tun2socks /usr/local/bin
+sudo cp ./build/tun2socks /usr/local/bin
 ```
 
 Build for all architectures:
