@@ -4,7 +4,7 @@
 
 Make sure the following dependencies are installed:
 
-- Go 1.15+
+- Go 1.16+
 
 ### Building
 
