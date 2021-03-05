@@ -20,6 +20,7 @@ services:
       - PROXY=                    # *required
       - STATS=:8080               # optional
       - TOKEN=                    # optional
+      - UDP_TIMEOUT=              # optional
       - EXTRA_COMMANDS=           # optional
       - TUN_INCLUDED_ROUTES=      # optional
       - TUN_EXCLUDED_ROUTES=      # optional
