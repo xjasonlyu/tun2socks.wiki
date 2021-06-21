@@ -1,4 +1,4 @@
-## Supported proxy modes
+## Supported proxy models
 
 ### Socks5
 
