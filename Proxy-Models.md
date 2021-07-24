@@ -1,5 +1,17 @@
 ## Supported proxy models
 
+### HTTP
+
+> HTTP proxy server must support **CONNECT** method!
+
+`-proxy http://server_host:port`
+
+### Socks4
+
+> Socks4 only support USERID auth
+
+`-proxy socks4://<userid>@server_host:port`
+
 ### Socks5
 
 `-proxy socks5://<username>:<password>@server_host:port`
@@ -15,3 +27,7 @@ or [SIP002](http://shadowsocks.org/en/wiki/SIP002-URI-Scheme.html)
 ### Direct
 
 `-proxy direct://`
+
+### Reject
+
+`-proxy reject://`
