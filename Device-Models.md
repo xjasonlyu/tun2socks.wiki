@@ -2,4 +2,4 @@
 
 ### TUN
 
-`-device tun://`
+`-device tun://<tun_name>`
