@@ -16,6 +16,10 @@
 
 `-proxy socks5://<username>:<password>@server_host:port`
 
+or
+
+`-proxy socks5:///path/to/file` (Unix Domain Socket)
+
 ### Shadowsocks
 
 `-proxy ss://method:password@server_host:port/<?obfs=http;obfs-host=xxx>`
