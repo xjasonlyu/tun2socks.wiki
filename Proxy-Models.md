@@ -8,7 +8,7 @@
 
 ### Socks4
 
-> Socks4 only support USERID auth
+> Socks4 only support USERID auth.
 
 `-proxy socks4://<userid>@server_host:port`
 
@@ -33,5 +33,7 @@ or [SIP002](http://shadowsocks.org/en/wiki/SIP002-URI-Scheme.html)
 `-proxy direct://`
 
 ### Reject
+
+> Reject would literally block all outgoing connections.
 
 `-proxy reject://`
