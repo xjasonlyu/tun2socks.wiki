@@ -1,3 +1,5 @@
+## Example
+
 ```yaml
 # debug / info / warning / error / silent
 loglevel: debug
