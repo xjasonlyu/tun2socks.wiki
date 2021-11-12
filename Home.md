@@ -14,6 +14,8 @@ tun2socks -device tun://tun0 -proxy socks5://1.2.3.4:1080
 
 ```text
 Usage of tun2socks:
+  -config string
+    	Config file to read
   -device string
     	Use this device [driver://]name
   -fwmark int
