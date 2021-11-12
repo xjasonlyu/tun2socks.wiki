@@ -1,12 +1,10 @@
-> ~~Due to the limitation of gVisor, tun2socks only supports x86_64 and ARM64 for now. Other architectures may become available in the future.~~
-
-### Environments
+## Environments
 
 Make sure the following dependencies are installed:
 
-- Go 1.16+
+- Go 1.17+
 
-### Building
+## Building
 
 Build and install the `tun2socks` binary:
 
