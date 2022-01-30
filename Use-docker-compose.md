@@ -1,3 +1,7 @@
+## Notes
+
+We must use docker-compose version 2, since version 3 doesn't support user to specify network gateways.
+
 ## Example
 
 docker-compose.yml
@@ -8,6 +12,9 @@ version: '2.4'
 services:
   tun2socks:
     image: ghcr.io/xjasonlyu/tun2socks:latest
+    mem_limit: 1000000000
+    memswap_limit: 2000000000
+    mem_reservation: 512m
     cap_add:
       - NET_ADMIN
     devices:
