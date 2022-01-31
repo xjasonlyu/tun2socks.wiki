@@ -37,7 +37,7 @@ services:
         ipv4_address: 172.20.1.2
     sysctls:
       - net.ipv4.ip_forward=1
-      - net.ipv4.conf.all.rp_filter=0
+      # - net.ipv4.conf.all.rp_filter=0
     restart: unless-stopped
     container_name: tun2socks
 
