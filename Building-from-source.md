@@ -2,7 +2,7 @@
 
 Make sure the following dependencies are installed:
 
-- Go 1.17+
+- Go 1.18+
 
 ## Building
 
