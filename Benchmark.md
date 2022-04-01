@@ -169,6 +169,42 @@ $ iperf3 -c 192.168.1.1 -R -P 10
 
 ## tun2socks
 
+Finally, let's test this project!
+
+- Version: `v2.3.2`
+- Command Line: `tun2socks-linux-amd64 -device tun0 -proxy socks5://192.168.0.1:1080`
+
+Upload (1 connection)
+```
+$ iperf3 -c 192.168.1.1   
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5]   0.00-10.00  sec  3.31 GBytes  2.84 Gbits/sec   14             sender
+[  5]   0.00-10.00  sec  3.29 GBytes  2.83 Gbits/sec                  receiver
+```
+
+Upload (10 connections)
+```
+$ iperf3 -c 192.168.1.1 -P 10
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[SUM]   0.00-10.00  sec  5.55 GBytes  4.76 Gbits/sec   84             sender
+[SUM]   0.00-10.02  sec  5.53 GBytes  4.74 Gbits/sec                  receiver
+```
+
+Download (1 connection)
+```
+$ iperf3 -c 192.168.1.1 -R
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5]   0.00-10.00  sec  3.32 GBytes  2.85 Gbits/sec   31             sender
+[  5]   0.00-10.00  sec  3.30 GBytes  2.84 Gbits/sec                  receiver
+```
+
+Download (10 connections)
+```
+$ iperf3 -c 192.168.1.1 -R -P 10
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[SUM]   0.00-10.00  sec  7.98 GBytes  6.85 Gbits/sec    0             sender
+[SUM]   0.00-10.00  sec  7.91 GBytes  6.80 Gbits/sec                  receiver
+```
 
 # Summary
 
