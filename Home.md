@@ -17,27 +17,31 @@ tun2socks --device tun://tun0 --proxy socks5://1.2.3.4:1080
 ```text
 Usage of tun2socks:
   -config string
-    	YAML format configuration file
+        YAML format configuration file
   -device string
-    	Use this device [driver://]name
+        Use this device [driver://]name
   -fwmark int
-    	Set firewall MARK (Linux only)
+        Set firewall MARK (Linux only)
   -interface string
-    	Use network INTERFACE (Linux/MacOS only)
+        Use network INTERFACE (Linux/MacOS only)
   -loglevel string
-    	Log level [debug|info|warning|error|silent] (default "info")
+        Log level [debug|info|warning|error|silent] (default "info")
   -mtu int
-    	Set device maximum transmission unit (MTU)
+        Set device maximum transmission unit (MTU)
   -proxy string
-    	Use this proxy [protocol://]host[:port]
-  -stats string
-    	HTTP statistic server listen address
-  -token string
-    	HTTP statistic server auth token
+        Use this proxy [protocol://]host[:port]
+  -restapi string
+        HTTP statistic server listen address
+  -tcp-auto-tuning
+        Enable TCP receive buffer auto-tuning
+  -tcp-rcvbuf string
+        Set TCP receive buffer size for stack
+  -tcp-sndbuf string
+        Set TCP send buffer size for stack
   -udp-timeout int
-    	Set timeout for each UDP session
+        Set timeout for each UDP session
   -version
-    	Show version information and quit
+        Show version and then quit
 ```
 
 # License
