@@ -164,13 +164,13 @@ Download
 ```
 $ iperf3 -c 192.168.1.1 -R
 - - - - - - - - - - - - - - - - - - - - - - - - -
-[  5]   0.00-2.00   sec   584 MBytes  2.45 Gbits/sec    0             sender
-[  5]   0.00-2.00   sec   571 MBytes  2.40 Gbits/sec                  receiver
+[  5]   0.00-10.00  sec  2.62 GBytes  2.25 Gbits/sec    0             sender
+[  5]   0.00-10.00  sec  2.61 GBytes  2.24 Gbits/sec                  receiver
 
 $ iperf3 -c 192.168.1.1 -R -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
-[SUM]   0.00-10.00  sec  3.09 GBytes  2.66 Gbits/sec    1             sender
-[SUM]   0.00-10.00  sec  3.00 GBytes  2.57 Gbits/sec                  receiver
+[SUM]   0.00-10.00  sec  3.00 GBytes  2.58 Gbits/sec   14             sender
+[SUM]   0.00-10.00  sec  2.91 GBytes  2.50 Gbits/sec                  receiver
 ```
 
 ## tun2socks
