@@ -210,7 +210,7 @@ $ iperf3 -c 192.168.1.1 -R -P 10
 
 For all scenarios of usage, tun2socks performs best.
 
-it archives:
+It archives:
 - 70% raw speed upload
 - 78% raw speed download
 
