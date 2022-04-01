@@ -197,8 +197,8 @@ Download
 ```
 $ iperf3 -c 192.168.1.1 -R
 - - - - - - - - - - - - - - - - - - - - - - - - -
-[  5]   0.00-10.00  sec  3.32 GBytes  2.85 Gbits/sec   31             sender
-[  5]   0.00-10.00  sec  3.30 GBytes  2.84 Gbits/sec                  receiver
+[  5]   0.00-10.00  sec  3.41 GBytes  2.93 Gbits/sec  631             sender
+[  5]   0.00-10.00  sec  3.40 GBytes  2.92 Gbits/sec                  receiver
 
 $ iperf3 -c 192.168.1.1 -R -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
