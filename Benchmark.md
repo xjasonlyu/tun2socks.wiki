@@ -95,8 +95,7 @@ Second, we test the [badvpn-tun2socks](https://github.com/ambrop72/badvpn) proje
 - Version: `BadVPN tun2socks 1.999.130`
 - Command Line: `badvpn-tun2socks --tundev tun0 --socks-server-addr 192.168.0.1:1080 --netif-ipaddr 198.18.0.1 --netif-netmask 255.255.254.0`
 
-Go test:
-
+Upload (1 connection)
 ```
 $ iperf3 -c 192.168.1.1   
 - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -105,6 +104,7 @@ $ iperf3 -c 192.168.1.1
 [  5]   0.00-10.00  sec   802 MBytes   673 Mbits/sec                  receiver
 ```
 
+Upload (10 connections)
 ```
 $ iperf3 -c 192.168.1.1 -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -112,6 +112,7 @@ $ iperf3 -c 192.168.1.1 -P 10
 [SUM]   0.00-10.00  sec   939 MBytes   788 Mbits/sec                  receiver
 ```
 
+Download (1 connection)
 ```
 $ iperf3 -c 192.168.1.1 -R               
 - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -120,6 +121,7 @@ $ iperf3 -c 192.168.1.1 -R
 [  5]   0.00-10.00  sec  3.42 GBytes  2.94 Gbits/sec                  receiver
 ```
 
+Download (10 connections)
 ```
 $ iperf3 -c 192.168.1.1 -R -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
