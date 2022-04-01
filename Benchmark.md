@@ -56,8 +56,11 @@ ovs_eth5  Link encap:Ethernet  HWaddr 6C:92:BF:32:4C:2F
 
 We create TUN interface on Host.
 
+- Name: tun0
 - IP: 198.18.0.1
 - MTU: 9000
+
+And then, `ip route add 192.168.1.1 dev tun0`
 
 ```
 tun0: flags=4305<UP,POINTOPOINT,RUNNING,NOARP,MULTICAST>  mtu 9000
@@ -71,35 +74,64 @@ tun0: flags=4305<UP,POINTOPOINT,RUNNING,NOARP,MULTICAST>  mtu 9000
 
 # Benchmark
 
+Note: we test upload/download speed with different number of connections.
+
 ## Raw Speed
 
 First, we test raw connection speed from Host to server using iperf3. And it reaches about >9 Gbits/sec (as expected).
 
 ```
 $ iperf3 -c 192.168.0.1 -R
-Connecting to host 192.168.0.1, port 5201
-Reverse mode, remote host 192.168.0.1 is sending
-[  5] local 172.17.0.3 port 50190 connected to 192.168.0.1 port 5201
-[ ID] Interval           Transfer     Bitrate
-[  5]   0.00-1.00   sec  1.09 GBytes  9.34 Gbits/sec                  
-[  5]   1.00-2.00   sec  1.10 GBytes  9.41 Gbits/sec                  
-[  5]   2.00-3.00   sec  1.10 GBytes  9.41 Gbits/sec                  
-[  5]   3.00-4.00   sec  1.10 GBytes  9.41 Gbits/sec                  
-[  5]   4.00-5.00   sec  1.10 GBytes  9.41 Gbits/sec                  
-[  5]   5.00-6.00   sec  1.10 GBytes  9.41 Gbits/sec                  
-[  5]   6.00-7.00   sec  1.10 GBytes  9.41 Gbits/sec                  
-[  5]   7.00-8.00   sec  1.10 GBytes  9.41 Gbits/sec                  
-[  5]   8.00-9.00   sec  1.10 GBytes  9.41 Gbits/sec                  
-[  5]   9.00-10.00  sec  1.09 GBytes  9.41 Gbits/sec                  
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [ ID] Interval           Transfer     Bitrate         Retr
 [  5]   0.00-10.00  sec  10.9 GBytes  9.41 Gbits/sec   11             sender
 [  5]   0.00-10.00  sec  10.9 GBytes  9.40 Gbits/sec                  receiver
-
-iperf Done.
 ```
 
 ## badvpn-tun2socks
+
+Second, we test the [badvpn-tun2socks](https://github.com/ambrop72/badvpn) project, which is directly install by pacman in Arch.
+
+- Version: `BadVPN tun2socks 1.999.130`
+- Command Line: `badvpn-tun2socks --tundev tun0 --socks-server-addr 192.168.0.1:1080 --netif-ipaddr 198.18.0.1 --netif-netmask 255.255.254.0`
+
+Go test:
+
+```
+$ iperf3 -c 192.168.1.1   
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec   803 MBytes   674 Mbits/sec    0             sender
+[  5]   0.00-10.00  sec   802 MBytes   673 Mbits/sec                  receiver
+```
+
+```
+$ iperf3 -c 192.168.1.1 -P 10
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[SUM]   0.00-10.00  sec   944 MBytes   792 Mbits/sec   10             sender
+[SUM]   0.00-10.00  sec   939 MBytes   788 Mbits/sec                  receiver
+```
+
+```
+$ iperf3 -c 192.168.1.1 -R               
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  3.43 GBytes  2.95 Gbits/sec    0             sender
+[  5]   0.00-10.00  sec  3.42 GBytes  2.94 Gbits/sec                  receiver
+```
+
+```
+$ iperf3 -c 192.168.1.1 -R -P 10
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[SUM]   0.00-10.00  sec  3.76 GBytes  3.23 Gbits/sec    0             sender
+[SUM]   0.00-10.00  sec  3.62 GBytes  3.11 Gbits/sec                  receiver
+```
+
+## go-tun2socks
+
+
+## tun2socks
+
 
 # Summary
 
