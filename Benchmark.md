@@ -80,10 +80,18 @@ Note: we test upload/download speed with different number of connections.
 
 First, we test raw connection speed from Host to server using iperf3. And it reaches about >9 Gbits/sec (as expected).
 
+Upload
+```
+$ iperf3 -c 192.168.0.1
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5]   0.00-10.00  sec  7.16 GBytes  6.15 Gbits/sec   25             sender
+[  5]   0.00-10.00  sec  7.16 GBytes  6.15 Gbits/sec                  receiver
+```
+
+Download
 ```
 $ iperf3 -c 192.168.0.1 -R
 - - - - - - - - - - - - - - - - - - - - - - - - -
-[ ID] Interval           Transfer     Bitrate         Retr
 [  5]   0.00-10.00  sec  10.9 GBytes  9.41 Gbits/sec   11             sender
 [  5]   0.00-10.00  sec  10.9 GBytes  9.40 Gbits/sec                  receiver
 ```
@@ -116,16 +124,16 @@ Download (1 connection)
 ```
 $ iperf3 -c 192.168.1.1 -R               
 - - - - - - - - - - - - - - - - - - - - - - - - -
-[  5]   0.00-10.00  sec  3.43 GBytes  2.95 Gbits/sec    0             sender
-[  5]   0.00-10.00  sec  3.42 GBytes  2.94 Gbits/sec                  receiver
+[  5]   0.00-10.00  sec  3.35 GBytes  2.88 Gbits/sec    0             sender
+[  5]   0.00-10.00  sec  3.34 GBytes  2.87 Gbits/sec                  receiver
 ```
 
 Download (10 connections)
 ```
 $ iperf3 -c 192.168.1.1 -R -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
-[SUM]   0.00-10.00  sec  3.76 GBytes  3.23 Gbits/sec    0             sender
-[SUM]   0.00-10.00  sec  3.62 GBytes  3.11 Gbits/sec                  receiver
+[SUM]   0.00-10.00  sec  3.45 GBytes  2.96 Gbits/sec    1             sender
+[SUM]   0.00-10.00  sec  3.34 GBytes  2.87 Gbits/sec                  receiver
 ```
 
 ## go-tun2socks
