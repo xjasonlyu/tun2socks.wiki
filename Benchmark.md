@@ -202,8 +202,8 @@ $ iperf3 -c 192.168.1.1 -R
 
 $ iperf3 -c 192.168.1.1 -R -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
-[SUM]   0.00-10.00  sec  7.98 GBytes  6.85 Gbits/sec    0             sender
-[SUM]   0.00-10.00  sec  7.91 GBytes  6.80 Gbits/sec                  receiver
+[SUM]   0.00-10.00  sec  8.60 GBytes  7.38 Gbits/sec    1             sender
+[SUM]   0.00-10.00  sec  8.51 GBytes  7.31 Gbits/sec                  receiver
 ```
 
 # Summary
