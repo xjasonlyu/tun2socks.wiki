@@ -90,7 +90,7 @@ $ iperf3 -c 192.168.0.1 -R
 
 ## badvpn-tun2socks
 
-Second, we test the [badvpn-tun2socks](https://github.com/ambrop72/badvpn) project, which is directly install by pacman in Arch.
+Second, we test the [badvpn-tun2socks](https://github.com/ambrop72/badvpn) project, which is directly installed using pacman on Arch Linux.
 
 - Version: `BadVPN tun2socks 1.999.130`
 - Command Line: `badvpn-tun2socks --tundev tun0 --socks-server-addr 192.168.0.1:1080 --netif-ipaddr 198.18.0.1 --netif-netmask 255.255.254.0`
@@ -116,7 +116,6 @@ Download (1 connection)
 ```
 $ iperf3 -c 192.168.1.1 -R               
 - - - - - - - - - - - - - - - - - - - - - - - - -
-[ ID] Interval           Transfer     Bitrate         Retr
 [  5]   0.00-10.00  sec  3.43 GBytes  2.95 Gbits/sec    0             sender
 [  5]   0.00-10.00  sec  3.42 GBytes  2.94 Gbits/sec                  receiver
 ```
@@ -131,6 +130,42 @@ $ iperf3 -c 192.168.1.1 -R -P 10
 
 ## go-tun2socks
 
+Then, we download the [go-tun2socks](https://github.com/eycorsican/go-tun2socks) binary from its original repo.
+
+- Version: `v1.16.11`
+- Command Line: `tun2socks-linux-amd64 -proxyServer 192.168.0.1:1080 -tunName tun0 -tunPersist`
+
+Upload (1 connection)
+```
+$ iperf3 -c 192.168.1.1   
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5]   0.00-10.00  sec   394 MBytes   331 Mbits/sec    0             sender
+[  5]   0.00-10.00  sec   393 MBytes   329 Mbits/sec                  receiver
+```
+
+Upload (10 connections)
+```
+$ iperf3 -c 192.168.1.1 -P 10
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[SUM]   0.00-10.00  sec   399 MBytes   335 Mbits/sec   10             sender
+[SUM]   0.00-10.01  sec   392 MBytes   329 Mbits/sec                  receiver
+```
+
+Download (1 connection)
+```
+$ iperf3 -c 192.168.1.1 -R
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[  5]   0.00-2.00   sec   584 MBytes  2.45 Gbits/sec    0             sender
+[  5]   0.00-2.00   sec   571 MBytes  2.40 Gbits/sec                  receiver
+```
+
+Download (10 connections)
+```
+$ iperf3 -c 192.168.1.1 -R -P 10
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[SUM]   0.00-10.00  sec  3.09 GBytes  2.66 Gbits/sec    1             sender
+[SUM]   0.00-10.00  sec  3.00 GBytes  2.57 Gbits/sec                  receiver
+```
 
 ## tun2socks
 
