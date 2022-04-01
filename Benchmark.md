@@ -74,7 +74,7 @@ tun0: flags=4305<UP,POINTOPOINT,RUNNING,NOARP,MULTICAST>  mtu 9000
 
 # Benchmark
 
-Note: we test upload/download speed with different number of connections.
+Note: we test upload/download speed with different number of connections, and we test multiple times to get an average result.
 
 ## Raw Speed
 
