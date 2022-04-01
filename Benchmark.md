@@ -84,8 +84,13 @@ Upload
 ```
 $ iperf3 -c 192.168.0.1
 - - - - - - - - - - - - - - - - - - - - - - - - -
-[  5]   0.00-10.00  sec  7.16 GBytes  6.15 Gbits/sec   25             sender
-[  5]   0.00-10.00  sec  7.16 GBytes  6.15 Gbits/sec                  receiver
+[  5]   0.00-10.00  sec  7.30 GBytes  6.27 Gbits/sec    9             sender
+[  5]   0.00-10.00  sec  7.29 GBytes  6.26 Gbits/sec                  receiver
+
+$ iperf3 -c 192.168.0.1 -P 10
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[SUM]   0.00-10.00  sec  7.97 GBytes  6.84 Gbits/sec  6453             sender
+[SUM]   0.00-10.00  sec  7.91 GBytes  6.79 Gbits/sec                  receiver
 ```
 
 Download
@@ -94,6 +99,11 @@ $ iperf3 -c 192.168.0.1 -R
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [  5]   0.00-10.00  sec  10.9 GBytes  9.41 Gbits/sec   11             sender
 [  5]   0.00-10.00  sec  10.9 GBytes  9.40 Gbits/sec                  receiver
+
+$ iperf3 -c 192.168.0.1 -R -P 10
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[SUM]   0.00-10.00  sec  11.0 GBytes  9.42 Gbits/sec  167             sender
+[SUM]   0.00-10.00  sec  11.0 GBytes  9.41 Gbits/sec                  receiver
 ```
 
 ## badvpn-tun2socks
@@ -103,33 +113,27 @@ Second, we test the [badvpn-tun2socks](https://github.com/ambrop72/badvpn) proje
 - Version: `BadVPN tun2socks 1.999.130`
 - Command Line: `badvpn-tun2socks --tundev tun0 --socks-server-addr 192.168.0.1:1080 --netif-ipaddr 198.18.0.1 --netif-netmask 255.255.254.0`
 
-Upload (1 connection)
+Upload
 ```
 $ iperf3 -c 192.168.1.1   
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [ ID] Interval           Transfer     Bitrate         Retr
 [  5]   0.00-10.00  sec   803 MBytes   674 Mbits/sec    0             sender
 [  5]   0.00-10.00  sec   802 MBytes   673 Mbits/sec                  receiver
-```
 
-Upload (10 connections)
-```
 $ iperf3 -c 192.168.1.1 -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [SUM]   0.00-10.00  sec   944 MBytes   792 Mbits/sec   10             sender
 [SUM]   0.00-10.00  sec   939 MBytes   788 Mbits/sec                  receiver
 ```
 
-Download (1 connection)
+Download
 ```
 $ iperf3 -c 192.168.1.1 -R               
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [  5]   0.00-10.00  sec  3.35 GBytes  2.88 Gbits/sec    0             sender
 [  5]   0.00-10.00  sec  3.34 GBytes  2.87 Gbits/sec                  receiver
-```
 
-Download (10 connections)
-```
 $ iperf3 -c 192.168.1.1 -R -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [SUM]   0.00-10.00  sec  3.45 GBytes  2.96 Gbits/sec    1             sender
@@ -143,32 +147,26 @@ Then, we download the [go-tun2socks](https://github.com/eycorsican/go-tun2socks)
 - Version: `v1.16.11`
 - Command Line: `tun2socks-linux-amd64 -proxyServer 192.168.0.1:1080 -tunName tun0 -tunPersist`
 
-Upload (1 connection)
+Upload
 ```
 $ iperf3 -c 192.168.1.1   
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [  5]   0.00-10.00  sec   394 MBytes   331 Mbits/sec    0             sender
 [  5]   0.00-10.00  sec   393 MBytes   329 Mbits/sec                  receiver
-```
 
-Upload (10 connections)
-```
 $ iperf3 -c 192.168.1.1 -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [SUM]   0.00-10.00  sec   399 MBytes   335 Mbits/sec   10             sender
 [SUM]   0.00-10.01  sec   392 MBytes   329 Mbits/sec                  receiver
 ```
 
-Download (1 connection)
+Download
 ```
 $ iperf3 -c 192.168.1.1 -R
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [  5]   0.00-2.00   sec   584 MBytes  2.45 Gbits/sec    0             sender
 [  5]   0.00-2.00   sec   571 MBytes  2.40 Gbits/sec                  receiver
-```
 
-Download (10 connections)
-```
 $ iperf3 -c 192.168.1.1 -R -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [SUM]   0.00-10.00  sec  3.09 GBytes  2.66 Gbits/sec    1             sender
@@ -182,32 +180,26 @@ Finally, let's test this project!
 - Version: `v2.3.2`
 - Command Line: `tun2socks-linux-amd64 -device tun0 -proxy socks5://192.168.0.1:1080`
 
-Upload (1 connection)
+Upload
 ```
 $ iperf3 -c 192.168.1.1   
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [  5]   0.00-10.00  sec  3.31 GBytes  2.84 Gbits/sec   14             sender
 [  5]   0.00-10.00  sec  3.29 GBytes  2.83 Gbits/sec                  receiver
-```
 
-Upload (10 connections)
-```
 $ iperf3 -c 192.168.1.1 -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [SUM]   0.00-10.00  sec  5.55 GBytes  4.76 Gbits/sec   84             sender
 [SUM]   0.00-10.02  sec  5.53 GBytes  4.74 Gbits/sec                  receiver
 ```
 
-Download (1 connection)
+Download
 ```
 $ iperf3 -c 192.168.1.1 -R
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [  5]   0.00-10.00  sec  3.32 GBytes  2.85 Gbits/sec   31             sender
 [  5]   0.00-10.00  sec  3.30 GBytes  2.84 Gbits/sec                  receiver
-```
 
-Download (10 connections)
-```
 $ iperf3 -c 192.168.1.1 -R -P 10
 - - - - - - - - - - - - - - - - - - - - - - - - -
 [SUM]   0.00-10.00  sec  7.98 GBytes  6.85 Gbits/sec    0             sender
