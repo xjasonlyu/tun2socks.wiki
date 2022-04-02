@@ -214,4 +214,4 @@ It archives:
 - 70% raw speed upload
 - 78% raw speed download
 
-![benchmark](https://user-images.githubusercontent.com/28824352/161265924-b9c38d6e-9af4-4209-9d14-0789b069442f.png)
+![benchmark](https://raw.githubusercontent.com/xjasonlyu/tun2socks/main/docs/benchmark.png)
