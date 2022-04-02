@@ -12,7 +12,7 @@ Welcome to the official Wiki page for [xjasonlyu/tun2socks](https://github.com/x
 tun2socks --device tun://tun0 --proxy socks5://1.2.3.4:1080
 ```
 
-For detailed examples, see [this](https://github.com/xjasonlyu/tun2socks/wiki/Quick Starts).
+For detailed examples, see [this](https://github.com/xjasonlyu/tun2socks/wiki/Quick-Starts).
 
 ## Usage
 
@@ -37,13 +37,14 @@ Usage of tun2socks:
   -tcp-auto-tuning
         Enable TCP receive buffer auto-tuning
   -tcp-rcvbuf string
-        Set TCP receive buffer size for stack
+        Set TCP receive buffer size for netstack
   -tcp-sndbuf string
-        Set TCP send buffer size for stack
-  -udp-timeout int
+        Set TCP send buffer size for netstack
+  -udp-timeout duration
         Set timeout for each UDP session
   -version
         Show version and then quit
+
 ```
 
 # License
