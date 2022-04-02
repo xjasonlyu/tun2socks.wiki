@@ -4,13 +4,15 @@
 
 Welcome to the official Wiki page for [xjasonlyu/tun2socks](https://github.com/xjasonlyu/tun2socks).
 
-# QuickStart
+# Quickstart
 
 - Download precompiled binary from [Releases](https://github.com/xjasonlyu/tun2socks/releases)
 
 ```sh
 tun2socks --device tun://tun0 --proxy socks5://1.2.3.4:1080
 ```
+
+For detailed examples, see [this](https://github.com/xjasonlyu/tun2socks/wiki/Quick Starts).
 
 ## Usage
 
