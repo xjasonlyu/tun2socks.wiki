@@ -74,8 +74,8 @@ netsh interface ip set address name="wintun" source=static addr=192.168.123.1 ma
 Then route default traffic to TUN interface and make proxy server ip as an exception.
 
 ```shell
-route add <proxy server ip> mask 255.255.255.255 192.168.123.1
-route add 0.0.0.0 mask 0.0.0.0 192.168.123.1 metric 5
+route add 0.0.0.0 mask 0.0.0.0 192.168.123.1 if <IF NUM> metric 5
+route add <server ip> mask 255.255.255.255 <primary gateway ip>
 ```
 
 
