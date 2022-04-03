@@ -26,7 +26,10 @@ services:
       - MTU=9000                  # default
       - PROXY=                    # *required
       - STATS=:8080               # optional
-      - TOKEN=                    # optional
+      - RESTAPI=                  # optional
+      - TCP_SNDBUF=.              # optional
+      - TCP_RCVBUF=.              # optional
+      - TCP_AUTO_TUNING=.         # optional
       - UDP_TIMEOUT=              # optional
       - EXTRA_COMMANDS=           # optional
       - TUN_INCLUDED_ROUTES=      # optional
