@@ -8,6 +8,12 @@ Make sure the following dependencies are installed:
 
 ## Build
 
+Go install
+
+```shell
+go install github.com/xjasonlyu/tun2socks/v2@latest
+```
+
 Clone the project source code.
 
 ```shell
