@@ -6,13 +6,15 @@ Make sure the following dependencies are installed:
 - git
 - make
 
-## Build
+## Install
 
-Go install
+Simply use `go install`
 
 ```shell
 go install github.com/xjasonlyu/tun2socks/v2@latest
 ```
+
+## Build
 
 Clone the project source code.
 
