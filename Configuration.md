@@ -17,14 +17,11 @@ mtu: 1500
 interface: eth0
 
 # Timeout for each UDP session, default value: 60 seconds
-udp-timeout: 60
+udp-timeout: 60s
 
 # SO_MARK socket option, Linux only
 fwmark: 0
 
-# Statistic server listen address
-stats: 0.0.0.0:9000
-
-# Statistic server authorization token
-token: secret
+# RESTful API server URL
+restapi: http://<secret>@0.0.0.0:9000
 ```
