@@ -78,5 +78,6 @@ route add 0.0.0.0 mask 0.0.0.0 192.168.123.1 if <IF NUM> metric 5
 route add <server ip> mask 255.255.255.255 <primary gateway ip>
 ```
 
+## Android
 
-
+See this issue: [#123](https://github.com/xjasonlyu/tun2socks/issues/123)
