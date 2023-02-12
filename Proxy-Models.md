@@ -30,6 +30,8 @@ or in [SIP002](http://shadowsocks.org/en/wiki/SIP002-URI-Scheme.html) URI scheme
 
 ### Direct
 
+> For debug/test only
+
 `-proxy direct://`
 
 ### Reject
