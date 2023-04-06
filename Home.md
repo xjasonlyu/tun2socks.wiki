@@ -40,11 +40,14 @@ Usage of tun2socks:
         Set TCP receive buffer size for netstack
   -tcp-sndbuf string
         Set TCP send buffer size for netstack
+  -tun-post-up string
+        Execute a command after TUN device setup
+  -tun-pre-up string
+        Execute a command before TUN device setup
   -udp-timeout duration
         Set timeout for each UDP session
   -version
         Show version and then quit
-
 ```
 
 # License
