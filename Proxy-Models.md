@@ -14,6 +14,8 @@
 
 ### Socks5
 
+> Socks5 is **UDP** supported.
+
 `-proxy socks5://<username>:<password>@server_host:port`
 
 or
@@ -21,6 +23,8 @@ or
 `-proxy socks5:///path/to/file` (Unix Domain Socket)
 
 ### Shadowsocks
+
+> Shadowsocks is **UDP** supported.
 
 `-proxy ss://method:password@server_host:port/<?obfs=http;obfs-host=xxx>`
 
