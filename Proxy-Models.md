@@ -14,8 +14,6 @@
 
 ### Socks5
 
-> Socks5 is **UDP** supported.
-
 `-proxy socks5://<username>:<password>@server_host:port`
 
 or
@@ -23,8 +21,6 @@ or
 `-proxy socks5:///path/to/file` (Unix Domain Socket)
 
 ### Shadowsocks
-
-> Shadowsocks is **UDP** supported.
 
 `-proxy ss://method:password@server_host:port/<?obfs=http;obfs-host=xxx>`
 
@@ -41,3 +37,14 @@ or in [SIP002](http://shadowsocks.org/en/wiki/SIP002-URI-Scheme.html) URI scheme
 > Reject simply blocks all outgoing connections.
 
 `-proxy reject://`
+
+## UDP Support
+
+| Proxy | UDP Support | UDP Type |
+| ----- | --- | ---- |
+| HTTP  | ❌ | N/A |
+| Socks4  | ❌ | N/A |
+| Socks5  | ✅ | UDP |
+| Shadowsocks  | ✅ | UDP |
+| Direct  | ✅ | UDP |
+| Reject  | N/A | N/A |
