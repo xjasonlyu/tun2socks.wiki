@@ -38,7 +38,7 @@ or in [SIP002](http://shadowsocks.org/en/wiki/SIP002-URI-Scheme.html) URI scheme
 
 `-proxy reject://`
 
-## UDP Support
+## UDP support table
 
 | Proxy | UDP Support | UDP Type |
 | ----- | --- | ---- |
