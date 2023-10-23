@@ -8,7 +8,7 @@
 
 `-device tun://<tun_name>`
 
-#### TUN Options
+#### Options
 
 - **GUID**
   - Persist GUID of network adapter (Windows Only)
