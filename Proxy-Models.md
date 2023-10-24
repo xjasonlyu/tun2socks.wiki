@@ -47,7 +47,7 @@ or in [SIP002](http://shadowsocks.org/en/wiki/SIP002-URI-Scheme.html) URI scheme
 ## UDP support table
 
 | Proxy | UDP Support | UDP Type |
-| ----- | --- | ---- |
+| ----- | :---: | :---: |
 | HTTP  | ❌ | N/A |
 | Socks4  | ❌ | N/A |
 | Socks5  | ✅ | UDP |
