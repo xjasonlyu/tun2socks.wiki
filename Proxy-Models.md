@@ -28,6 +28,8 @@ or in [SIP002](http://shadowsocks.org/en/wiki/SIP002-URI-Scheme.html) URI scheme
 
 `-proxy ss://base64_encode(method:password)@server_host:port/<?obfs=http;obfs-host=xxx>`
 
+P.S. Leave method and password empty to use none cipher mode.
+
 ### Relay
 
 > Latest [GOST](https://github.com/go-gost/gost) version is required for better compatibility.
