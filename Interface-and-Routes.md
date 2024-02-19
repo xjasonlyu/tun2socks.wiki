@@ -54,21 +54,23 @@ To add routes in BSD family systems:
 See also:
 
 - <https://techgenix.com/configurestaticipwiththenetshcommand-lineutility/>
+- Netsh Commands:
+  - <https://learn.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-contexts>
+  - <https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc770948(v=ws.10)>
+  - <https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc731521(v=ws.10)>
 
 To add an IPv4/IPv6 address on Windows:
 
 - **IPv4**: `netsh interface ipv4 set address <interface> static <address> <netmask>`
 - **IPv4**: `netsh interface ipv6 set address <interface> static <address/prefixlength>`
 
-For example, here's how to configure a static IP address:
-
-> `192.168.0.1` here is a gateway, which can be optional.
+For example, to add a static IPv4 address for "NetLAN1" and specify both the subnet mask and gateway, type:
 
 ```sh
-netsh interface ipv4 set address "Network Interface" static 192.168.0.101 255.255.255.0 192.168.0.1
+netsh interface ipv4 set address "NetLAN1" static <ip_address> <subnet_mask> <gateway>
 ```
 
 To add routes on Windows:
 
-- **IPv4**: `netsh interface ipv4 add route <network_address> <netmask> <interface> <local_address>`
-- **IPv4**: `netsh interface ipv6 add route <network_address/prefixlength> <interface>`
+- **IPv4**: `netsh interface ipv4 add route <network_address> <netmask> <interface> <nexthop>`
+- **IPv4**: `netsh interface ipv6 add route <network_address/prefixlength> <interface> <nexthop>`
