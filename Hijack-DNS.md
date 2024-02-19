@@ -16,4 +16,6 @@ iptables -t nat -A POSTROUTING -p udp -d 8.8.8.8 --dport 53 -o eth3 -j MASQUERAD
 
 ## Windows and macOS
 
-Since the above two systems do not have `iproute2` support, DNS hijacking is relatively complicated on such systems. In macOS, Packet Filter (pf) could be used as an alternative, but I have not tested it yet. Therefore, it is recommended to use a mitm-based proxy server to implement DNS hijacking on these systems.
+Since the above two systems do not have `iproute2` support, DNS hijacking is relatively complicated on such systems. In macOS, Packet Filter (pf) could be used as an alternative, but I have not tested it yet.
+
+Therefore, it is recommended to use mitm-based or customized proxy servers to implement proxy server-side DNS hijacking.
