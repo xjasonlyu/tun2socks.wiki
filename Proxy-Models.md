@@ -1,4 +1,4 @@
-## Supported proxy models
+## Syntax of Supported Proxy Models
 
 ### HTTP
 
@@ -16,9 +16,11 @@
 
 `-proxy socks5://<username>:<password>@server_host:port`
 
-or
+Or for Unix Domain Socket (UDS)
 
-`-proxy socks5:///path/to/file` (Unix Domain Socket)
+`-proxy socks5:///path/to/file`
+
+> Please note that connecting with UDS is not a standard Socks5 protocol and requires server-side support.
 
 ### Shadowsocks
 
@@ -38,15 +40,17 @@ P.S. Leave method and password empty to use none cipher mode.
 
 ### Direct
 
+> Note that `Direct` is usually used for testing purposes.
+
 `-proxy direct://`
 
 ### Reject
 
-> Reject simply blocks all outgoing connections.
+> `Reject` simply blocks all outgoing connections.
 
 `-proxy reject://`
 
-## UDP support table
+## UDP Support Table
 
 | Proxy | UDP Support | UDP Type |
 | ----- | :---: | :---: |
