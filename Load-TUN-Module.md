@@ -1,4 +1,4 @@
-Some linux releases may need load `dev/net/tun` manually.
+If some Linux releases need to load the TUN device (`dev/net/tun`) manually, please use the following script:
 
 ```sh
 #!/bin/sh
