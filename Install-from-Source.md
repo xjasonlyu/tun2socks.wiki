@@ -19,7 +19,7 @@ go install github.com/xjasonlyu/tun2socks/v2@latest
 Clone the project source code.
 
 ```shell
-https://github.com/xjasonlyu/tun2socks.git
+git clone https://github.com/xjasonlyu/tun2socks.git
 ```
 
 Build and install the `tun2socks` binary.
