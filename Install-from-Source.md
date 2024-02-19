@@ -2,7 +2,7 @@
 
 Make sure the following dependencies are installed:
 
-- Go >= 1.20
+- Go >= 1.22
 - git
 - make
 
