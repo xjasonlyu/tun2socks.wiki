@@ -22,7 +22,7 @@ ip route add default {NETWORK/MASK} dev {DEVICE}
 ip route add default {NETWORK/MASK} via {GATEWAYIP}
 ```
 
-For example, to Add a plain route to network `192.168.1.0/24` via gateway `192.168.1.254`:
+For example, to add a plain route to network `192.168.1.0/24` via gateway `192.168.1.254`:
 
 ```sh
 ip route add 192.168.1.0/24 via 192.168.1.254
@@ -30,17 +30,23 @@ ip route add 192.168.1.0/24 via 192.168.1.254
 
 ## Darwin/BSD
 
-### IPv4
+See also:
 
-```
-ifconfig <interface> <address> netmask <netmask>
-```
+- **macOS**:
+  - <https://dev.to/dunithd/how-to-set-a-static-ip-address-in-macos-using-command-line-4j1b>
+- **BSD**:
+  - <https://man.freebsd.org/cgi/man.cgi?route>
+  - <https://www.cyberciti.biz/faq/how-to-configure-static-ip-address-on-freebsd/>
 
-### IPv6
+To add an IPv4/IPv6 address in BSD family systems:
 
-```
-ifconfig <interface> inet6 <address> prefixlen <prefixlength>
-```
+- **IPv4**: `ifconfig <interface> <address> netmask <netmask>`
+- **IPv6**: `ifconfig <interface> inet6 <address> prefixlen <prefixlength>`
+
+To add routes in BSD family systems:
+
+- **IPv4**: `route add -net <network_address/prefixlength> <local_address>`
+- **IPv6**: `route add -net -inet6 <network_address/prefixlength> <local_address>`
 
 ## Windows
 
