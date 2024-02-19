@@ -18,3 +18,9 @@ If we want to run multiple commands with `tun-pre-up` or `tun-post-up` args, we 
 ```sh
 --tun-post-up "sh -c 'echo 1234567890 > a.txt && ./run_some_scripts.sh && rm -rf a.txt'"
 ```
+
+OR in Windows:
+
+```sh
+--tun-post-up "powershell -Command 'command1 ; command2 ; command3'"
+```
