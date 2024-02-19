@@ -1,38 +1,39 @@
-# IPv4
+## Linux
 
-## Linux/Darwin/FreeBSD/OpenBSD
+See also:
+
+- <https://www.cyberciti.biz/faq/linux-ip-command-examples-usage-syntax/>
+- <https://www.linode.com/docs/guides/how-to-use-the-linux-ip-command/>
+
+The syntax is as follows to add an IPv4/IPv6 address:
+
+```sh
+ip addr add {ip_addr/mask} dev {interface}
+```
+
+## Darwin/BSD
+
+### IPv4
 
 ```
 ifconfig <interface> <address> netmask <netmask>
 ```
 
-## Linux (iproute2)
-
-```
-ip addr add <address/prefixlength> dev <interface>
-```
-
-## Windows
-
-```
-netsh interface ip set address <interface> static <address> <netmask>
-```
-
-# IPv6
-
-## Linux
-
-```
-ifconfig <interface> add <address/prefixlength>
-```
-
-## Darwin/FreeBSD/OpenBSD
+### IPv6
 
 ```
 ifconfig <interface> inet6 <address> prefixlen <prefixlength>
 ```
 
-### Windows
+## Windows
+
+### IPv4
+
+```
+netsh interface ip set address <interface> static <address> <netmask>
+```
+
+### IPv6
 
 ```
 netsh interface ipv6 add address <interface> static <address/prefixlength>
