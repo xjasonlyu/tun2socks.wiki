@@ -36,6 +36,7 @@ See also:
   - <https://dev.to/dunithd/how-to-set-a-static-ip-address-in-macos-using-command-line-4j1b>
 - **BSD**:
   - <https://man.freebsd.org/cgi/man.cgi?route>
+  - <https://man.freebsd.org/cgi/man.cgi?ifconfig>
   - <https://www.cyberciti.biz/faq/how-to-configure-static-ip-address-on-freebsd/>
 
 To add an IPv4/IPv6 address in BSD family systems:
