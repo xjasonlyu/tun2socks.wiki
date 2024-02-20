@@ -1,3 +1,5 @@
+> Important Note: Please make sure that your proxy server is not running locally, e.g. `127.0.0.1:1080`, as this can cause an infinite route loopback. Some interface binding techniques can be used to solve this kind of problem, but users are on their own to solve it, as it is a proxy server-side issue.
+
 ## Linux
 
 Create TUN interface `tun0` and assign an IP address for it.
