@@ -1,3 +1,40 @@
+## Set up DNS
+
+This tun2socks project is designed to perform a simply task:
+
+```
+TCP/UDP packets  <---(L3)--->  [TUN Device <-> User-space TCP/IP stack]  <---(L4)--->  [Proxy Server]
+```
+
+Which accepts incoming TCP/UDP packets through a TUN interface, and proxifies them through a proxy server.
+
+The point is that tun2socks is not designed for DNS resolution, so users are responsible for setting up or configuring their own DNS servers.
+
+To set up DNS in **Linux**, see:
+
+- <https://www.cyberciti.biz/faq/howto-linux-bsd-unix-set-dns-nameserver/>
+
+To set up DNS in **macOS**, see:
+
+- <https://support.apple.com/en-ca/guide/mac-help/mh14127/mac>
+- <https://osxdaily.com/2015/06/02/change-dns-command-line-mac-os-x/>
+
+To set up DNS in **Windows**, see:
+
+- <https://tweaks.com/windows/40339/configure-ip-address-and-dns-from-command-line/>
+
+For example, to set the DNS server address on a specified network interface to `8.8.8.8', do the following:
+
+```sh
+netsh interface ipv4 set dns name="<Network Adapter>" static 8.8.8.8
+```
+
+## Remote DNS
+
+Some proxy servers or protocols may not support UDP proxying, such as SSH tunnel, HTTP/SOCKS4 protocol; or you may want to have the proxy server resolve all DNS queries instead of resolving them locally, either to prevent DNS leaks or to circumvent local DNS censorship.
+
+To achieve this goal, we can use 
+
 ## Hijack DNS
 
 Sometimes some applications or programs may not follow the system's DNS settings, for example, they may have hardcoded their specified DNS server address into their program and bypass the system's name server resolution flow. In this case, DNS hijacking can be used to solve this kind of problem.
