@@ -1,10 +1,10 @@
-## Supported device models
+## Supported Device Models
 
 ### File Descriptor
 
 `-device fd://<fd_int>`
 
-### TUN Module
+### TUN Device
 
 `-device tun://<tun_name>`
 
