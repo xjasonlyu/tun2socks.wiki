@@ -1,4 +1,4 @@
-> Important Note: Please make sure that your proxy server is not running locally, e.g. `127.0.0.1:1080`, as this can cause an infinite route loopback problem. Some interface binding techniques can be used to solve this kind of problem, but users need to have enough network knowledge to solve it themselves.
+> Note: Please make sure that your proxy server is not running locally, e.g. `127.0.0.1:1080`, as this can cause an infinite route loopback problem. Some interface binding techniques can be used to solve this kind of problem, but users need to have enough network knowledge to solve it themselves.
 
 ## Linux
 
@@ -63,21 +63,28 @@ sudo route add -net 198.18.0.0/15 198.18.0.1
 
 To use it in windows, download [wintun](https://www.wintun.net/) to the tun2socks folder or the system PATH and start the program.
 
+> In this example, "WIFI" is the default primary network interface.
+
 ```shell
-tun2socks -device wintun -proxy socks5://host:port
+tun2socks -device wintun -proxy socks5://host:port -interface "WIFI"
 ```
 
 Same as macOS version, but we don't need to bring up the interface by hand, the only thing we need is to assign an IP address to it.
 
 ```shell
-netsh interface ip set address name="wintun" source=static addr=192.168.123.1 mask=255.255.255.0 gateway=none
+netsh interface ipv4 set address name="wintun" source=static addr=192.168.123.1 mask=255.255.255.0
 ```
 
-Then route default traffic to TUN interface and make proxy server ip as an exception.
+In Windows, we usually need to manually set up the DNS address for our interface.
 
 ```shell
-route add 0.0.0.0 mask 0.0.0.0 192.168.123.1 if <IF NUM> metric 5
-route add <server ip> mask 255.255.255.255 <primary gateway ip>
+netsh interface ipv4 set dnsservers name="wintun" static address=8.8.8.8 register=none validate=no
+```
+
+Then route default traffic to TUN interface.
+
+```shell
+netsh interface ipv4 add route 0.0.0.0/0 "wintun" 192.168.123.1 metric=1
 ```
 
 ## Android
