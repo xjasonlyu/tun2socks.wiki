@@ -1,6 +1,6 @@
 ## Set up DNS
 
-This tun2socks project is designed to perform a simply task:
+Currently, this tun2socks project is designed to perform a simply task:
 
 ```
 TCP/UDP packets  <---(L3)--->  [TUN Device <-> User-space TCP/IP stack]  <---(L4)--->  [Proxy Server]
@@ -33,7 +33,7 @@ netsh interface ipv4 set dns name="<Network Adapter>" static 8.8.8.8
 
 Some proxy servers or protocols may not support UDP proxying, such as SSH tunnel, HTTP/SOCKS4 protocol; or you may want to have the proxy server resolve all DNS queries instead of resolving them locally, either to prevent DNS leaks or to circumvent local DNS censorship.
 
-To achieve this goal, we can use 
+To achieve this goal, we can use...
 
 ## Hijack DNS
 
