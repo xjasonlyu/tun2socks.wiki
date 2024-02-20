@@ -1,4 +1,4 @@
-## Set up DNS
+## Set Up DNS
 
 Currently, this tun2socks project is designed to perform a simply task:
 
@@ -29,11 +29,13 @@ For example, to set the DNS server address on a specified network interface to `
 netsh interface ipv4 set dns name="<Network Adapter>" static 8.8.8.8
 ```
 
+<!---
 ## Remote DNS
 
 Some proxy servers or protocols may not support UDP proxying, such as SSH tunnel, HTTP/SOCKS4 protocol; or you may want to have the proxy server resolve all DNS queries instead of resolving them locally, either to prevent DNS leaks or to circumvent local DNS censorship.
 
 To achieve this goal, we can use...
+--->
 
 ## Hijack DNS
 
