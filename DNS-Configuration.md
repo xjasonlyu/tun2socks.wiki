@@ -1,15 +1,19 @@
 ## Hijack DNS
 
+Sometimes some applications or programs may not follow the system's DNS settings, for example, they may have hardcoded their specified DNS server address into their program and bypass the system's name server resolution flow. In this case, DNS hijacking can be used to solve this kind of problem.
+
+Please note that this method only applies to UDP-based DNS resolution, some TCP-based or DNS-over-HTTPS (DOH) resolutions can never be hijacked due to their security protections.
+
 ### Linux
 
-redirect all DNS query to `8.8.8.8`
+Using `iptables` to redirect all DNS query to `8.8.8.8`
 
 ```sh
 iptables -t nat -A PREROUTING -p udp --dport 53 -j DNAT --to 8.8.8.8:53;
 iptables -t nat -A POSTROUTING -p udp -d 8.8.8.8 --dport 53 -o eth3 -j MASQUERADE;
 ```
 
-redirect only cloudflare DNS query to `8.8.8.8`
+For example, we can redirect only cloudflare DNS query to `8.8.8.8`
 
 ```sh
 iptables -t nat -A PREROUTING -p udp -d 1.1.1.1,1.0.0.1 --dport 53 -j DNAT --to 8.8.8.8:53;
