@@ -16,4 +16,4 @@ For detailed examples, see [this](https://github.com/xjasonlyu/tun2socks/wiki/Ex
 
 # License
 
-This software is released under the [GPL-3.0](https://github.com/xjasonlyu/tun2socks/blob/main/LICENSE) open-source license.
+This software is released under the [MIT](https://github.com/xjasonlyu/tun2socks/blob/main/LICENSE) open-source license.
