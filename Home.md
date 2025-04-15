@@ -1,4 +1,4 @@
-![tun2socks](https://raw.githubusercontent.com/xjasonlyu/tun2socks/main/docs/wordmark.png)
+![tun2socks](https://raw.githubusercontent.com/xjasonlyu/tun2socks/main/docs/logo.png)
 
 # Welcome
 
