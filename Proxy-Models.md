@@ -26,11 +26,19 @@ Or for Unix Domain Socket (UDS)
 
 `-proxy ss://method:password@server_host:port/<?obfs=http;obfs-host=xxx>`
 
-or in [SIP002](http://shadowsocks.org/en/wiki/SIP002-URI-Scheme.html) URI scheme:
+Or in [SIP002](http://shadowsocks.org/en/wiki/SIP002-URI-Scheme.html) URI scheme:
 
 `-proxy ss://base64_encode(method:password)@server_host:port/<?obfs=http;obfs-host=xxx>`
 
 P.S. Leave method and password empty to use none cipher mode.
+
+### SSH
+
+`ssh://user:pass@server_host:port`
+
+Or using private key:
+
+`ssh://server_host:port?privateKeyFile=/path/to/key&passphrase=<optional>`
 
 ### Relay
 
