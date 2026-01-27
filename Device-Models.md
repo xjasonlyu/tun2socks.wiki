@@ -2,11 +2,11 @@
 
 ### File Descriptor
 
-`-device fd://<fd_int>`
+`--device fd://<fd_int>`
 
 ### TUN Device
 
-`-device tun://<tun_name>`
+`--device tun://<tun_name>`
 
 #### Options
 
