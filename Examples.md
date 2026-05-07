@@ -21,7 +21,7 @@ ip route add default via 172.17.0.1 dev eth0 metric 10
 Start tun2socks and bind it to the primary interface.
 
 ```shell
-tun2socks -device tun0 -proxy socks5://host:port -interface eth0
+tun2socks --device tun0 --proxy socks5://host:port --interface eth0
 ```
 
 **Note**: sometimes we need to disable `rp_filter` for the corresponding interface so that it can receive packets from other interfaces.
@@ -36,7 +36,7 @@ sysctl net.ipv4.conf.eth0.rp_filter=0
 In macOS, we need to start tun2socks first so that it will create TUN interface for us.
 
 ```shell
-tun2socks -device utun123 -proxy socks5://host:port -interface en0
+tun2socks --device utun123 --proxy socks5://host:port --interface en0
 ```
 
 Use `ifconfig` to bring the TUN interface up and assign addresses for it.
@@ -66,7 +66,7 @@ To use it in windows, download [wintun](https://www.wintun.net/) to the tun2sock
 > In this example, "WIFI" is the default primary network interface.
 
 ```shell
-tun2socks -device wintun -proxy socks5://host:port -interface "WIFI"
+tun2socks --device wintun --proxy socks5://host:port --interface "WIFI"
 ```
 
 Same as macOS version, but we don't need to bring up the interface by hand, the only thing we need is to assign an IP address to it.
