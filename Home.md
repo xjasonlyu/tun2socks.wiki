@@ -1,5 +1,3 @@
-![tun2socks](https://raw.githubusercontent.com/xjasonlyu/tun2socks/main/docs/logo.png)
-
 # Welcome
 
 Welcome to the official Wiki page for [xjasonlyu/tun2socks](https://github.com/xjasonlyu/tun2socks).
